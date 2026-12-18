@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#052659">
+    <title>کافه میراکل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <main>
+        <section class="hero is-active" id="home" aria-label="صفحه خوش‌آمدگویی">
+            <div class="hero-inner">
+                <div class="logo">
+                    <img src="assets/images/logo/miracle_cafe_1200.webp" alt="لوگوی کافه میراکل">
+                </div>
+
+                <h1>به کافه میراکل خوش آمدید</h1>
+                <p class="hero-subtitle">تجربه‌ای متفاوت از طعم و کیفیت</p>
+
+                <button class="menu-button" id="discover-menu" type="button">
+                    مشاهده منو کافه
+                    <span aria-hidden="true">←</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="menu-page" id="menu" aria-label="منو کافه" aria-hidden="true" inert>
+            <aside class="menu-sidebar" aria-label="دسته‌بندی‌های منو">
+                <div class="sidebar-brand" id="sidebar-brand" aria-label="کافه میراکل">
+                    <img src="assets/images/logo/miracle_cafe_1200.webp" alt="لوگوی کافه میراکل">
+                    <span>کافه میراکل</span>
+                </div>
+
+                <nav class="category-nav" id="category-nav" aria-label="دسته‌بندی‌ها"></nav>
+
+                <div class="sidebar-footer">
+                    <button class="cart-button" id="open-cart" type="button" aria-label="سبد سفارشات">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                            <path d="M3 6h18"/>
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <span>سبد سفارشات</span>
+                        <span class="cart-badge" id="cart-count">۰</span>
+                    </button>
+
+                    <button class="back-button" id="back-home" type="button" aria-label="بازگشت">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+                        </svg>
+                        <span>بازگشت</span>
+                    </button>
+                </div>
+            </aside>
+
+            <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="بستن منو" tabindex="-1"></button>
+
+            <div class="menu-main">
+                <header class="menu-header">
+                    <p class="eyebrow">CAFE MIRACLE</p>
+                    <h2>منو کافه</h2>
+                    <p>طعم مورد علاقه‌ات رو انتخاب کن.</p>
+                </header>
+
+                <div class="menu-content" id="menu-content" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- پنجره نمایش تصویر محصول -->
+        <div class="image-viewer" id="image-viewer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="نمایش تصویر محصول">
+            <div class="image-viewer-inner">
+                <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="بستن تصویر">
+                    <img src="assets/icons/minimize.png" alt="">
+                </button>
+                <div class="image-viewer-stage" id="image-viewer-stage">
+                    <img id="image-viewer-img" alt="" draggable="false">
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+        <aside class="cart-drawer" id="cart-drawer" aria-label="سبد سفارشات" aria-hidden="true">
+            <div class="cart-header">
+                <h3>سبد سفارشات شما</h3>
+                <button class="cart-close" id="close-cart" type="button" aria-label="بستن سبد سفارشات">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="cart-empty">سبد سفارشات شما خالی است.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>جمع کل:</span>
+                    <strong id="cart-total">۰ تومان</strong>
+                </div>
+                <button class="cart-clear-btn" id="clear-cart" type="button">خالی کردن سبد</button>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>

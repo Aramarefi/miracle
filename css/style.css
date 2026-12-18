@@ -1,0 +1,1759 @@
+@font-face {
+    font-family: "SFArabic";
+    src: url("../assets/font/SFArabic/SFArabic-Regular.woff2") format("woff2"),
+         url("../assets/font/SFArabic/SFArabic-Regular.woff") format("woff"),
+         url("../assets/font/SFArabic/SFArabic-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Yekan";
+    src: url("../assets/font/Yekan/Yekan.woff") format("woff"),
+         url("../assets/font/Yekan/Yekan.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --navy: #052659;
+    --navy-deep: #031b3d;
+    --blue: #5483b3;
+    --gold: #c4a77d;
+    --cream: #f7f5f0;
+    --text: #172638;
+    --muted: #788493;
+    --sidebar-width: 270px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    font-family: "SFArabic", sans-serif;
+    direction: rtl;
+    background: var(--cream);
+    color: var(--text);
+}
+
+button {
+    font: inherit;
+}
+
+.hero {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    overflow-y: auto;
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.06);
+    transition: opacity .55s ease, transform .55s ease, visibility .55s;
+}
+
+.hero.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.hero-inner {
+    width: min(100%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: heroEnter .8s ease both;
+}
+
+.logo img {
+    display: block;
+    width: min(340px, 70vw);
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.hero-subtitle {
+    color: #c5ced8;
+    font-size: clamp(14px, 2vw, 17px);
+}
+
+.menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 14px 35px;
+    border: 0;
+    border-radius: 50px;
+    background: var(--blue);
+    color: #fff;
+    font-family: "Yekan", "SFArabic", sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.menu-button:hover {
+    background: #fff;
+    color: var(--navy);
+    transform: scale(1.06);
+}
+
+.menu-button span {
+    display: inline-block;
+    font-size: 20px;
+    transition: transform .3s ease;
+}
+
+.menu-button:hover span {
+    transform: translateX(-5px);
+}
+
+.menu-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .55s ease, visibility .55s;
+}
+
+.menu-page.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-sidebar {
+    position: fixed;
+    transition: width .28s ease;
+    z-index: 3;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    overflow-y: auto;
+    background: var(--navy-deep);
+    color: #fff;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 20px;
+    font-size: 18px;
+    color: #fff;
+}
+
+.sidebar-toggle {
+    display: none;
+    width: 44px; height: 44px; flex: 0 0 44px;
+    align-items: center; justify-content: center; margin-right: auto;
+    border: 1px solid rgba(255,255,255,.18); border-radius: 8px;
+    background: rgba(255,255,255,.07); color: #fff; cursor: pointer;
+    transition: background .2s ease, transform .25s ease;
+}
+.sidebar-toggle:hover { background: rgba(255,255,255,.16); }
+.sidebar-toggle svg { width: 17px; height: 17px; }
+
+.sidebar-brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.category-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    padding-bottom: 12px;
+}
+
+.category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.category-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #dce6f3;
+    font-size: 15px;
+    text-align: right;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+.category-chevron {
+    width: 16px;
+    height: 16px;
+    margin-right: auto;
+    color: #dce6f3;
+    transition: transform .25s ease;
+}
+
+.category-group.is-open .category-chevron {
+    transform: rotate(180deg);
+}
+
+.subcategory-list {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 2px 22px 6px 6px;
+}
+
+.category-group.is-open .subcategory-list {
+    display: flex;
+}
+
+.subcategory-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .04);
+    color: #c5ced8;
+    font-size: 14px;
+    text-align: right;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.subcategory-link::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .5);
+    flex-shrink: 0;
+}
+
+.subcategory-link:hover,
+.subcategory-link.is-selected {
+    background: var(--blue);
+    color: #fff;
+}
+
+.subcategory-link.is-selected::before {
+    background: #fff;
+}
+
+.category-icon {
+    width: 20px;
+    height: 20px;
+    color: #ffffff;
+    stroke: #ffffff;
+    stroke-width: 1.9;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+    color: #ffffff;
+    stroke: #ffffff;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.category-link:hover,
+.category-link.is-selected {
+    background: var(--blue);
+    color: #fff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cart-button,
+.back-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #dce6f3;
+    text-align: right;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background .25s ease, color .25s ease;
+}
+
+.cart-button {
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(84, 131, 179, .22);
+    color: #ffffff;
+}
+
+.cart-button:hover {
+    background: var(--blue);
+}
+
+.cart-badge {
+    margin-right: auto;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--navy-deep);
+    font-family: "Yekan", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.cart-badge.is-bump {
+    transform: scale(1.28);
+}
+
+.back-button {
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: transparent;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, .1);
+}
+
+.menu-main {
+    min-height: 100vh;
+    margin-right: var(--sidebar-width);
+    transition: margin-right .28s ease;
+    padding: 54px clamp(22px, 5vw, 70px) 70px;
+}
+
+.menu-header {
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e4e0d8;
+}
+
+.eyebrow {
+    margin-bottom: 1px;
+    color: #a68a62;
+    font-family: sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: left;
+}
+
+.menu-header h2 {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 400;
+}
+
+.menu-header > p:last-child {
+    color: var(--muted);
+}
+
+.menu-section-title {
+    margin: 30px 0 18px;
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* کارت محصول: عکس بزرگ در سمت چپ، اطلاعات و قیمت و دکمه در سمت راست */
+.menu-item {
+    padding: 18px;
+    border: 1px solid #e9e5dc;
+    border-radius: 16px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.menu-item-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    order: 1;
+}
+
+.menu-item-info h4 {
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 400;
+}
+
+.menu-item-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.menu-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f0ece3;
+}
+
+.menu-item-price {
+    color: #9a7748;
+    font-family: "Yekan", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    order: 1;
+}
+
+.add-to-cart-btn {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    order: 2;
+    transition: background .2s ease, transform .15s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: var(--blue);
+}
+
+.add-to-cart-btn:active {
+    transform: scale(.96);
+}
+
+.add-to-cart-btn.is-added {
+    background: #5484b3;
+    color: #fff;
+    border-color: transparent;
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(5, 38, 80, .25);
+}
+
+.menu-item-img {
+    width: 122px;
+    height: 112px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--cream);
+    order: 2;
+}
+
+.empty-category {
+    padding: 28px;
+    border: 1px dashed #d8d1c5;
+    border-radius: 14px;
+    color: var(--muted);
+    background: rgba(255,255,255,.55);
+    line-height: 2;
+}
+
+.cart-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(3, 27, 61, .5);
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 25;
+    width: min(380px, 92vw);
+    background: #fff;
+    color: var(--text);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, .18);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+}
+
+.cart-drawer.is-open {
+    transform: translateX(0);
+}
+
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid #ece8df;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cart-header h3 {
+    color: var(--navy);
+    font-size: 18px;
+}
+
+.cart-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cream);
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cart-empty {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ece8df;
+    border-radius: 10px;
+}
+
+.cart-row-title {
+    font-weight: bold;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.cart-row-sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.cart-qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cart-qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #d5d0c5;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.cart-footer {
+    padding: 18px 20px;
+    border-top: 1px solid #ece8df;
+    background: var(--cream);
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--navy);
+}
+
+.cart-clear-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5d0c5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+}
+
+@keyframes heroEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 760px) {
+    :root { --sidebar-width: 68px; }
+    .menu-sidebar { width: var(--sidebar-width); padding: 14px 8px; }
+    .sidebar-brand { justify-content: center; gap: 0; min-height: 48px; padding: 0 0 14px; }
+    /* در حالت جمع، لوگو حذف می‌شود تا با دکمه باز/بسته تداخل نداشته باشد. */
+    .sidebar-brand img, .sidebar-brand > span { display: none !important; }
+    .sidebar-toggle { display: inline-flex; position: static; width: 38px; height: 38px; flex: 0 0 38px; margin: 0 auto; }
+    .sidebar-toggle svg { width: 19px; height: 19px; }
+    .category-nav { gap: 7px; overflow-x: hidden; }
+    .category-link { min-height: 44px; justify-content: center; padding: 10px 7px; gap: 0; font-size: 14px; }
+    .category-icon { width: 21px; height: 21px; }
+    .category-link > span, .category-chevron, .subcategory-list, .sidebar-brand > span,
+    .cart-button > span:not(.cart-badge), .back-button > span { display: none !important; }
+    .sidebar-footer { display: flex; flex-direction: column; gap: 8px; }
+    .cart-button, .back-button { position: relative; width: 100%; min-height: 44px; justify-content: center; padding: 10px 7px; font-size: 14px; gap: 0; }
+    .cart-button .cart-badge { position: absolute; top: -5px; left: -3px; min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; }
+    .menu-main { margin-right: var(--sidebar-width); padding: 24px clamp(10px, 2.5vw, 18px) 40px; min-width: 0; }
+    .menu-content, .menu-items { min-width: 0; width: 100%; }
+    .menu-items { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .menu-item { width: 100%; min-width: 0; padding: 12px; gap: 12px; align-items: center; }
+    .menu-item-right { min-width: 0; flex: 1 1 0; }
+    .menu-item-info h4 { font-size: clamp(16px, 4vw, 19px); }
+    .menu-item-info p { font-size: clamp(12px, 3.2vw, 14px); overflow-wrap: anywhere; }
+    .menu-item-bottom { flex-wrap: wrap; gap: 8px; }
+    .menu-item-price { font-size: clamp(12px, 3.2vw, 15px); }
+    .add-to-cart-btn { padding: 8px 11px; font-size: 12px; white-space: nowrap; }
+    .menu-item-img { width: clamp(70px, 22vw, 92px); height: clamp(70px, 22vw, 86px); flex: 0 0 clamp(70px, 22vw, 92px); cursor: zoom-in; }
+
+    .menu-page.sidebar-expanded { --sidebar-width: 185px; }
+    .menu-page.sidebar-expanded .menu-sidebar { padding: 16px 10px; }
+    .menu-page.sidebar-expanded .sidebar-brand { justify-content: flex-start; gap: 8px; padding: 0 4px 14px; font-size: 16px; }
+    .menu-page.sidebar-expanded .sidebar-brand img { display: block !important; width: 38px; height: 38px; }
+    .menu-page.sidebar-expanded .sidebar-brand > span { display: inline !important; }
+    .menu-page.sidebar-expanded .sidebar-toggle { position: static; margin-right: auto; margin-left: 0; width: 30px; height: 30px; flex-basis: 30px; }
+    .menu-page.sidebar-expanded .sidebar-toggle svg { transform: rotate(180deg); }
+    .menu-page.sidebar-expanded .category-nav { overflow-y: auto; }
+    .menu-page.sidebar-expanded .category-link { justify-content: flex-start; padding: 10px 9px; gap: 8px; }
+    .menu-page.sidebar-expanded .category-link > span { display: inline !important; }
+    .menu-page.sidebar-expanded .category-chevron { display: block !important; }
+    .menu-page.sidebar-expanded .subcategory-list { display: none !important; padding-right: 14px; }
+    .menu-page.sidebar-expanded .category-group.is-open .subcategory-list { display: flex !important; }
+    .menu-page.sidebar-expanded .subcategory-link { padding: 8px 9px; font-size: 13px; }
+    .menu-page.sidebar-expanded .category-icon { width: 18px; height: 18px; }
+    .menu-page.sidebar-expanded .cart-button, .menu-page.sidebar-expanded .back-button { justify-content: flex-start; padding: 10px 9px; font-size: 14px; gap: 8px; }
+    .menu-page.sidebar-expanded .cart-button > span:not(.cart-badge), .menu-page.sidebar-expanded .back-button > span { display: inline !important; }
+    .menu-page.sidebar-expanded .cart-button .cart-badge { position: static; min-width: 22px; height: 22px; padding: 0 6px; margin-right: auto; font-size: 12px; }
+}
+
+@media (max-width: 390px) {
+    .menu-main { padding-right: 9px; padding-left: 9px; }
+    .menu-item { padding: 10px; gap: 9px; }
+    .menu-item-img { width: 68px; height: 72px; flex-basis: 68px; }
+    .menu-item-bottom { align-items: flex-start; }
+    .add-to-cart-btn { padding: 7px 9px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* نمایشگر تصویر محصول با زوم لمسی */
+.image-viewer[hidden] { display: none !important; }
+.image-viewer { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 22px 14px; background: rgba(3, 12, 27, .88); backdrop-filter: blur(5px); }
+.image-viewer-inner { position: relative; width: min( min(92vw, 900px), 100%); max-height: 92svh; display: flex; flex-direction: column; align-items: flex-end; }
+.image-viewer-close { position: relative; z-index: 2; width: 42px; height: 42px; margin: 0 8px 10px 0; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font: 32px/1 sans-serif; cursor: pointer; display: grid; place-items: center; }
+.image-viewer-stage { width: 100%; max-height: calc(92svh - 58px); overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 14px; touch-action: none; }
+.image-viewer-stage img { display: block; max-width: 100%; max-height: calc(92svh - 58px); width: auto; height: auto; object-fit: contain; border-radius: 12px; transform-origin: center center; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 760px) { .image-viewer { padding: 14px 10px; } .image-viewer-inner { width: 100%; } .image-viewer-close { width: 40px; height: 40px; } }
+body.image-viewer-open { overflow: hidden; }
+
+
+/* --- کارت‌های محصول جدید: تصویر شناور و گرد، متن فارسی و افزودن مینیمال --- */
+:root {
+    --navy: #052650;
+    --navy-deep: #031b3d;
+    --blue: #5484b3;
+}
+.menu-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 76px 22px;
+    padding-top: 58px;
+}
+.menu-item {
+    position: relative;
+    min-width: 0;
+    min-height: 270px;
+    padding: 88px 18px 18px;
+    border: none;
+    border-radius: 22px;
+    background: linear-gradient(to bottom,
+    #5484b3 0%,
+    #174775 50%,
+    #052650 100%);
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #fff;
+    overflow: visible;
+}
+.menu-item-image-wrap {
+    position: absolute;
+    top: -54px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 142px;
+    height: 142px;
+    border-radius: 50%;
+    padding: 6px;
+    background: #fff;
+    box-shadow: 0 12px 26px rgba(2,20,43,.3);
+    z-index: 1;
+}
+.menu-item-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e8edf2;
+    cursor: zoom-in;
+}
+.menu-item-info {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+.menu-item-info h4 {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+.menu-item-info p {
+    color: rgba(255,255,255,.82);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 42px;
+}
+.menu-item-bottom {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    padding-top: 13px;
+    flex-direction: row-reverse;
+
+}
+.menu-item-price {
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.add-to-cart-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 50%;
+    background: #fff;
+    color: #052650;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0,0,0,.15);
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.add-to-cart-btn:hover {
+    background: #dceafa;
+    color: #052650;
+    transform: scale(1.06);;
+}
+.add-to-cart-btn.is-added {
+    background: #e7f4ed;
+    color: #24744d;
+    font-size: 23px;
+}
+.menu-section-title { color: #052650; }
+
+/* منوی موبایل به شکل لایه روی محتوا باز می‌شود؛ عرض محتوای اصلی ثابت می‌ماند. */
+@media (max-width: 760px) {
+    .menu-main {
+        margin-right: 68px !important;
+        transition: filter .22s ease;
+    }
+    .menu-page.sidebar-expanded .menu-main {
+        margin-right: 68px !important;
+        filter: blur(3px);
+        pointer-events: none;
+        user-select: none;
+    }
+    .menu-page.sidebar-expanded::after {
+        content: "";
+        position: fixed;
+        z-index: 2;
+        top: 0;
+        right: 68px;
+        bottom: 0;
+        left: 0;
+        background: rgba(3, 18, 38, .16);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        pointer-events: none;
+    }
+    .menu-sidebar { z-index: 4; }
+    .menu-page.sidebar-expanded .menu-sidebar {
+        width: 185px;
+        box-shadow: -16px 0 38px rgba(0,0,0,.2);
+    }
+    .menu-items {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 66px;
+        padding-top: 54px;
+    }
+    .menu-item {
+        min-height: 255px;
+        padding: 82px 16px 16px;
+        gap: 10px;
+    }
+    .menu-item-image-wrap { width: 132px; height: 132px; top: -48px; }
+    .menu-item-info h4 { font-size: 18px; }
+    .menu-item-info p { font-size: 12px; min-height: 38px; }
+    .menu-item-bottom { padding-top: 11px; }
+    .menu-item-price { font-size: 17px; }
+    .add-to-cart-btn { width: 42px; height: 42px; min-width: 42px; }
+}
+@media (max-width: 390px) {
+    .menu-main { padding-right: 10px; padding-left: 10px; }
+    .menu-item { padding-right: 13px; padding-left: 13px; }
+    .menu-item-price { font-size: 17px; }
+}
+
+/* دکمه کوچک‌سازی در گوشه بالا-راست، بیرون از سطح عکس */
+.image-viewer-inner { align-items: center; }
+.image-viewer-close {
+    position: absolute;
+    top: -48px;
+    right: 0;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    display: grid;
+    place-items: center;
+}
+.image-viewer-close img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+.image-viewer-stage { margin-top: 0; }
+@media (max-width: 760px) {
+    .image-viewer-inner { width: min(94vw, 900px); }
+    .image-viewer-close { top: -46px; right: 2px; }
+}
+
+
+/* --- اصلاح یکپارچگی سایدبار و انیمیشن‌ها --- */
+.sidebar-scrim { display: none; }
+@media (max-width: 760px) {
+    .menu-sidebar {
+        transition: width .2s cubic-bezier(.2,.7,.2,1), box-shadow .18s ease;
+        overflow-x: hidden;
+    }
+
+    /* دکمه در هر دو وضعیت دقیقاً هم‌اندازه و در یک مختصات می‌ماند. */
+    .sidebar-brand {
+        position: relative;
+        min-height: 48px;
+        padding: 54px 4px 14px;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+    .sidebar-toggle,
+    .menu-page.sidebar-expanded .sidebar-toggle {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        left: auto;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        flex: 0 0 40px;
+        margin: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: background .16s ease, transform .2s ease;
+    }
+    .sidebar-toggle svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+        transform: rotate(0deg);
+        transition: transform .2s cubic-bezier(.2,.7,.2,1);
+    }
+    .menu-page.sidebar-expanded .sidebar-toggle svg {
+        transform: rotate(180deg);
+    }
+
+    .menu-page.sidebar-expanded .sidebar-brand {
+        padding: 62px 4px 14px;
+        min-height: 112px;
+        align-items: center;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    .sidebar-scrim {
+        display: block;
+        position: fixed;
+        z-index: 3;
+        top: 0;
+        right: 68px;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        border: 0;
+        padding: 0;
+        background: rgba(3,18,38,.14);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        backdrop-filter: blur(0);
+        -webkit-backdrop-filter: blur(0);
+        transition: opacity .16s ease, visibility .16s ease, backdrop-filter .16s ease;
+        cursor: pointer;
+    }
+    .menu-page.sidebar-expanded .sidebar-scrim {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+    }
+
+    .menu-main {
+        transition: filter .16s ease;
+    }
+    .menu-page.sidebar-expanded .menu-main {
+        filter: blur(3px);
+        pointer-events: none;
+        user-select: none;
+    }
+    /* حذف pseudo overlay قدیمی؛ scrim واقعی کلیک‌پذیر است. */
+    .menu-page.sidebar-expanded::after { display: none; }
+
+    .category-icon, .btn-icon, .category-link,
+    .cart-button, .back-button {
+        transition: transform .2s ease, background .16s ease, color .16s ease;
+    }
+    .menu-page.sidebar-expanded .category-icon {
+        transform: translateY(0);
+    }
+
+    /* کارت‌ها کمی جمع‌وجورتر و در مرکز ستون محتوا قرار می‌گیرند. */
+    .menu-items {
+        width: min(94%, 920px);
+        margin-inline: auto;
+    }
+    .menu-item {
+        width: 100%;
+        max-width: 440px;
+        justify-self: center;
+    }
+}
+
+@media (min-width: 761px) {
+    .menu-items {
+        width: min(96%, 1040px);
+        margin-inline: auto;
+    }
+    .menu-item {
+        max-width: 460px;
+        justify-self: center;
+    }
+}
+
+/* Sidebar interaction refresh: fixed brand mark, no separate toggle control. */
+@media (max-width: 760px) {
+    .sidebar-brand {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        min-height: 48px;
+        height: 48px;
+        padding: 0 0 14px;
+        cursor: pointer;
+    }
+    .sidebar-brand img,
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        display: block !important;
+        position: relative;
+        inset: auto;
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        flex: 0 0 34px;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: none;
+    }
+    .sidebar-brand > span,
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        display: block !important;
+        width: 0;
+        max-width: 0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        opacity: 0;
+        white-space: nowrap;
+        font-size: 13px;
+        transition: max-width .18s ease, opacity .14s ease, margin .18s ease;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand {
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0 4px 14px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        width: auto;
+        max-width: 120px;
+        margin-right: 8px;
+        opacity: 1;
+    }
+    .sidebar-toggle,
+    .menu-page.sidebar-expanded .sidebar-toggle { display: none !important; }
+    .menu-sidebar { cursor: pointer; }
+    .category-link,
+    .subcategory-link,
+    .cart-button,
+    .back-button { cursor: pointer; }
+}
+@media (max-width: 760px) {
+    .sidebar-brand,
+    .menu-page.sidebar-expanded .sidebar-brand {
+        position: relative;
+        display: block;
+        min-height: 48px;
+        height: 48px;
+        padding: 0 0 14px;
+    }
+    .sidebar-brand img,
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        position: absolute;
+        top: 0;
+        right: 17px;
+        left: auto;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+    }
+    .sidebar-brand > span,
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        position: absolute;
+        top: 7px;
+        right: 59px;
+        width: auto;
+        max-width: 0;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        max-width: 120px;
+        opacity: 1;
+    }
+}
+
+
+/* انتخاب ترکیب اسپرسو؛ هم‌خوان با کارت گرادیانی فعلی سایت */
+.menu-item.has-variants {
+    min-height: 350px;
+}
+.product-variants {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+}
+.variant-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 999px;
+    color: rgba(255,255,255,.9);
+    background: rgba(2,25,55,.2);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.variant-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+.variant-radio {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    border: 1.5px solid rgba(255,255,255,.85);
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+}
+.variant-option.is-selected {
+    border-color: #fff;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.variant-option.is-selected .variant-radio {
+    background: #fff;
+    border-color: #fff;
+}
+.variant-option.is-selected .variant-radio::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #052650;
+}
+.variant-option:focus-within {
+    outline: 2px solid rgba(255,255,255,.8);
+    outline-offset: 2px;
+}
+.menu-item.has-variants .menu-item-info p {
+    min-height: 0;
+}
+.menu-item.has-variants .menu-item-bottom {
+    margin-top: 2px;
+}
+
+/* لوگو و آیکون دسته‌ها روی یک محور راست‌چین با فاصله ثابت */
+.sidebar-brand {
+    padding-right: 14px;
+    padding-left: 14px;
+    gap: 9px;
+}
+.sidebar-brand img {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+@media (max-width: 760px) {
+    .sidebar-brand {
+        min-height: 44px;
+        padding: 0 0 14px !important;
+        justify-content: center;
+        gap: 0;
+    }
+    .sidebar-brand img {
+        display: block !important;
+        width: 24px !important;
+        height: 24px !important;
+        flex: 0 0 24px;
+        margin: 0 auto;
+    }
+    .sidebar-brand > span {
+        display: none !important;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand {
+        min-height: 44px;
+        padding: 0 9px 14px !important;
+        justify-content: flex-start;
+        gap: 9px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        width: 24px !important;
+        height: 24px !important;
+        flex: 0 0 24px;
+        margin: 0;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        display: inline !important;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    .menu-page:not(.sidebar-expanded) .category-link {
+        justify-content: center;
+        padding-right: 0;
+        padding-left: 0;
+    }
+    .menu-page:not(.sidebar-expanded) .category-icon {
+        width: 24px;
+        height: 24px;
+    }
+    .menu-page.sidebar-expanded .category-link {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+    .menu-page.sidebar-expanded .category-icon {
+        width: 20px;
+        height: 20px;
+    }
+    .menu-item.has-variants {
+        min-height: 285px;
+        padding-bottom: 15px;
+    }
+    .menu-item.has-variants .product-variants {
+        gap: 6px;
+        margin-top: 9px;
+    }
+    .menu-item.has-variants .variant-option {
+        min-height: 32px;
+        padding: 5px 9px;
+        font-size: 11px;
+    }
+}
+
+/* Final product-card pass: consistent sizing and vertically stacked blend choices. */
+.menu-items {
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    align-items: stretch;
+    justify-items: center;
+    column-gap: clamp(16px, 2vw, 24px);
+    row-gap: 95px;
+}
+.menu-item {
+    width: 100%;
+    max-width: 420px;
+    min-height: 430px;
+    height: 100%;
+    justify-self: center;
+    box-sizing: border-box;
+}
+.menu-item-image-wrap {
+    width: 163px;
+    height: 163px;
+    top: -62px;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,.92);
+}
+.menu-item-img {
+    width: 100%;
+    height: 100%;
+}
+.menu-item.has-variants {
+    min-height: 430px;
+}
+.product-variants {
+    width: min(100%, 270px);
+    margin: 12px auto 0;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 7px;
+}
+.variant-option {
+    width: 100%;
+    min-height: 34px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    text-align: center;
+}
+.menu-item.has-variants .menu-item-info,
+.menu-item.has-variants .menu-item-bottom {
+    margin-inline: auto;
+}
+.menu-item.has-variants .menu-item-bottom {
+    margin-top: auto;
+}
+
+/* Tablet: two cards only when each can retain the same comfortable width. */
+@media (min-width: 761px) and (max-width: 1050px) {
+    .menu-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(100%, 900px);
+    }
+    .menu-item { max-width: 420px; }
+}
+
+/* Phones: one centered card; no stretching to the viewport edges. */
+@media (max-width: 760px) {
+    .menu-items {
+        width: min(100%, 420px);
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        row-gap: 88px;
+    }
+    .menu-item,
+    .menu-item.has-variants {
+        width: 100%;
+        max-width: 390px;
+        min-height: 430px;
+        height: 100%;
+        margin-inline: auto;
+        padding-top: 104px;
+    }
+    .menu-item-image-wrap {
+        width: 163px;
+        height: 163px;
+        top: -62px;
+        padding: 3px;
+    }
+    .product-variants {
+        width: min(100%, 270px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+    }
+    .variant-option {
+        width: 100%;
+        min-height: 34px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 390px) {
+    .menu-items { width: min(100%, 350px); }
+    .menu-item,
+    .menu-item.has-variants {
+        max-width: 350px;
+        min-height: 420px;
+        padding-inline: 14px;
+    }
+}
+
+/* Align the center of the brand mark with the center of category icons. */
+@media (max-width: 760px) {
+    .sidebar-brand img,
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        right: 17px;
+        left: auto;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        right: 2px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        right: 44px;
+    }
+}
+
+
+/* Miracle: smoother menu, category and product transitions */
+:root {
+    --navy: #052659;
+    --navy-deep: #052659;
+}
+
+.hero,
+.menu-sidebar {
+    background: #052659 !important;
+}
+
+.menu-sidebar {
+    transition: width .42s cubic-bezier(.22, 1, .36, 1),
+                transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.menu-main {
+    transition: margin-right .42s cubic-bezier(.22, 1, .36, 1),
+                filter .35s ease;
+}
+
+.sidebar-scrim {
+    transition: opacity .35s ease, backdrop-filter .35s ease;
+}
+
+.menu-content.category-enter {
+    animation: miracleContentEnter .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes miracleContentEnter {
+    from { opacity: 0; transform: translateY(13px); filter: blur(3px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.menu-item {
+    animation: miracleCardEnter .45s cubic-bezier(.22, 1, .36, 1) both;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.menu-item:nth-child(2) { animation-delay: .04s; }
+.menu-item:nth-child(3) { animation-delay: .08s; }
+.menu-item:nth-child(4) { animation-delay: .12s; }
+
+@keyframes miracleCardEnter {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Keep product text comfortably below the circular product photo. */
+.menu-item,
+.menu-item.has-variants {
+    padding-top: 120px !important;
+}
+.menu-item-info {
+    margin-top: 8px;
+    position: relative;
+    z-index: 2;
+}
+.menu-item-info h4 { margin-bottom: 10px !important; line-height: 1.8; }
+.menu-item-info p { line-height: 2 !important; }
+
+.menu-item-img {
+    opacity: 0;
+    transition: opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.menu-item-img.is-loaded { opacity: 1; }
+.menu-item-image-wrap {
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease;
+}
+
+.product-variants { gap: 10px !important; margin-top: 16px !important; }
+.variant-option {
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    background: rgba(255,255,255,.12) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    transition: background .22s ease, transform .22s ease !important;
+}
+.variant-option:hover { background: rgba(255,255,255,.2) !important; }
+.variant-option:active { transform: scale(.98); }
+.variant-option.is-selected {
+    background: rgba(255,255,255,.24) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.variant-radio {
+    width: 17px !important; height: 17px !important;
+    flex: 0 0 17px !important;
+    background: transparent !important;
+    border: 2px solid #fff !important;
+}
+.variant-option.is-selected .variant-radio {
+    background: #fff !important; border-color: #fff !important;
+}
+.variant-option.is-selected .variant-radio::after {
+    width: 7px !important; height: 7px !important; background: #052659 !important;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+@media (max-width: 760px) {
+    .menu-item,
+    .menu-item.has-variants { padding-top: 120px !important; }
+    .menu-item-info { margin-top: 10px; }
+    .product-variants { width: min(100%, 270px); gap: 10px !important; }
+    .variant-option { min-height: 46px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-item, .menu-content, .menu-item-img, .menu-sidebar, .menu-main {
+        animation: none !important; transition-duration: .01ms !important;
+    }
+}
+
+/* گزینه‌های ترکیب: حذف نشانگر دایره‌ای؛ انتخاب فقط با تغییر ظاهر خود دکمه */
+.variant-option .variant-radio,
+.variant-option.is-selected .variant-radio {
+    display: none !important;
+}
+
+.variant-option.is-selected .variant-radio::after {
+    content: none !important;
+    display: none !important;
+}
+
+.variant-option {
+    gap: 0 !important;
+}
+
+
+/* =====================================================================
+   اصلاحات نهایی (این بخش را به انتهای style.css اضافه کن)
+   ===================================================================== */
+
+/* ۱) لوگوی سایدبار در موبایل: دقیقاً روی همان محور عمودیِ آیکون‌های منو */
+@media (max-width: 760px) {
+    .sidebar-brand,
+    .menu-page.sidebar-expanded .sidebar-brand {
+        display: flex !important;
+        min-height: 0;
+        align-items: center;
+    }
+    .sidebar-brand img,
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        position: static;
+        right: auto;
+        left: auto;
+        margin: 0;
+    }
+
+    /* حالت جمع‌شده: لوگو وسط ستون = وسط آیکون‌ها */
+    .menu-page:not(.sidebar-expanded) .sidebar-brand {
+        justify-content: center;
+        padding: 4px 0 14px !important;
+        gap: 0;
+    }
+    .menu-page:not(.sidebar-expanded) .sidebar-brand img {
+        display: block !important;
+        width: 34px !important;
+        height: 34px !important;
+        flex: 0 0 34px;
+    }
+
+    /* حالت باز: مرکز لوگو (۲۴px) = مرکز آیکون‌ها (۲۰px با فاصله ۹px) */
+    .menu-page.sidebar-expanded .sidebar-brand {
+        justify-content: flex-start;
+        padding: 4px 2px 14px !important;
+        gap: 12px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        width: 24px !important;
+        height: 24px !important;
+        flex: 0 0 24px;
+    }
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        right: auto;
+    }
+}
+
+/* ۲) کنترل تعداد در سبد: + سمت راست ، کادر عدد وسط ، − سمت چپ */
+.cart-qty-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+.cart-qty-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 30px;
+}
+.cart-qty-input {
+    width: 40px;           /* به اندازه‌ی دو رقم */
+    height: 30px;
+    padding: 0;
+    border: 1px solid #d5d0c5;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 16px;       /* جلوگیری از زوم خودکار iOS */
+    font-weight: bold;
+    text-align: center;
+    direction: ltr;
+    -moz-appearance: textfield;
+    appearance: none;
+}
+.cart-qty-input:focus {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+/* ================================================================
+   اصلاح نهایی چیدمان کارت‌ها و برند سایدبار
+   ================================================================ */
+
+/* تمام کارت‌ها ساختار ستونی دارند تا ردیف قیمت در پایین ثابت بماند. */
+.menu-item,
+.menu-item.has-variants {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+}
+
+.menu-item-info {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-height: 0;
+    width: 100%;
+}
+
+/* توضیحات در ابتدای فضای کارت می‌ماند و انتخاب‌ها به پایین آن هدایت می‌شوند. */
+.menu-item-info > p {
+    flex: 0 0 auto;
+}
+
+.menu-item-info > .product-variants {
+    margin-top: auto !important;
+    padding-top: 24px;
+    flex: 0 0 auto;
+}
+
+/* فاصله خط جداکننده تا دکمه‌های انتخاب در همه کارت‌ها یکسان است. */
+.menu-item-bottom {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: 6px !important;
+    padding-top: 16px !important;
+}
+
+/* حالت جمع‌شده سایدبار: فقط لوگو دیده شود و نوشته روی آن قرار نگیرد. */
+@media (max-width: 760px) {
+    .menu-page:not(.sidebar-expanded) .sidebar-brand {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0 !important;
+        padding: 4px 0 14px !important;
+        overflow: hidden;
+    }
+
+    .menu-page:not(.sidebar-expanded) .sidebar-brand img {
+        display: block !important;
+        position: static !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        flex: 0 0 34px !important;
+        margin: 0 !important;
+    }
+
+    .menu-page:not(.sidebar-expanded) .sidebar-brand > span {
+        display: none !important;
+        width: 0 !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* در حالت باز، نام کافه با فاصله از لوگو در کنار آن قرار می‌گیرد. */
+    .menu-page.sidebar-expanded .sidebar-brand {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 9px !important;
+        padding: 4px 2px 14px !important;
+        overflow: hidden;
+    }
+
+    .menu-page.sidebar-expanded .sidebar-brand img {
+        display: block !important;
+        position: static !important;
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        flex: 0 0 28px !important;
+        margin: 0 !important;
+    }
+
+    .menu-page.sidebar-expanded .sidebar-brand > span {
+        display: inline-block !important;
+        position: static !important;
+        width: auto !important;
+        max-width: 120px !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+}
